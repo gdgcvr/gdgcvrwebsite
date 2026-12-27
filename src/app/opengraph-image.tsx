@@ -13,6 +13,10 @@ const GREEN = "hsl(145, 83%, 34%)";
 
 export default function Image() {
   const desc = latestEvent.description.slice(0, 80) + "…";
+  const isUpcoming = latestEvent.startDate
+    ? new Date(latestEvent.startDate) >= new Date()
+    : false;
+  const eventLabel = isUpcoming ? "NEXT EVENT" : "LATEST EVENT";
 
   return new ImageResponse(
     <div
@@ -299,7 +303,7 @@ export default function Image() {
                 color: "rgba(255,255,255,0.8)",
               }}
             >
-              NEXT EVENT
+              {eventLabel}
             </span>
           </div>
 
