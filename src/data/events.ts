@@ -1,13 +1,30 @@
 export const latestEvent = {
-  title: "CodeNyx Hackathon",
-  date: "March 30-31, 2026",
-  startDate: "2026-03-30",
-  endDate: "2026-03-31",
+  title: "CodeClash",
+  date: "December 10, 2026",
+  startDate: "2026-12-10",
+  endDate: "2026-12-10",
   description:
-    "A 36-hour hackathon organized by GDG on Campus CVR College of Engineering, where student developers, designers, and innovators come together to build, compete, and create.",
+    "A competitive coding showdown by GDG on Campus CVR College of Engineering — Think Fast. Code Smart. Compete Hard.",
 };
 
 export const allEvents = [
+  {
+    title: "CodeClash",
+    date: "December 10, 2026",
+    startDate: "2026-12-10",
+    description:
+      "A competitive coding showdown by GDG on Campus CVR College of Engineering — Think Fast. Code Smart. Compete Hard.",
+    descriptionLong:
+      "CodeClash is a competitive programming contest organized by GDG on Campus CVR College of Engineering, challenging students to solve algorithmic problems under pressure on HackerRank. Participants put their data structures, algorithms, and problem-solving speed to the test across an intense in-person lab showdown.",
+    image: "/events/codeclash/codeclash.jpg",
+    gallery: [
+      "/events/codeclash/image1.jpg",
+      "/events/codeclash/image2.jpg",
+      "/events/codeclash/image3.jpg",
+      "/events/codeclash/image4.jpg",
+    ],
+    color: "google-green",
+  },
   {
     title: "CodeNyx Hackathon",
     date: "March 30-31, 2026",
@@ -15,7 +32,7 @@ export const allEvents = [
     endDate: "2026-03-31",
     description:
       "CodeNyx is a 36-hour hackathon organized by GDG on Campus CVR College of Engineering, where student developers, designers, and innovators come together to build, compete, and create.",
-    image: "https://code-nyx.vercel.app/ss.png",
+    image: "/events/codenyx/codenyx.png",
     gallery: [
       "/events/codenyx/eval1.jpeg",
       "/events/codenyx/eval2.jpeg",

@@ -146,7 +146,25 @@ const Events = () => {
 
           {/* PREMIUM TICKET LAYOUT - ZIG ZAG */}
           <div className="flex flex-col gap-16 max-w-7xl mx-auto">
-            {filtered.map((event, i) => {
+            {filtered.length === 0 ? (
+              <div className="text-center py-20 px-6 bg-white rounded-3xl border border-black/5 shadow-sm">
+                <p className="text-xl font-bold text-neutral-800 mb-2">
+                  No upcoming events right now
+                </p>
+                <p className="text-neutral-500">
+                  Check back soon for new workshops and contests, or explore our{" "}
+                  <button
+                    type="button"
+                    onClick={() => setFilter("past")}
+                    className="font-semibold text-google-blue hover:underline"
+                  >
+                    past events
+                  </button>
+                  .
+                </p>
+              </div>
+            ) : (
+              filtered.map((event, i) => {
               const bgColors = {
                 "google-blue": "bg-google-blue",
                 "google-red": "bg-google-red",
@@ -307,7 +325,8 @@ const Events = () => {
                   </div>
                 </AnimatedSection>
               );
-            })}
+              })
+            )}
           </div>
         </div>
       </section>
@@ -322,7 +341,16 @@ const Events = () => {
           }
         }}
       >
-        <DialogContent className="max-w-4xl p-0 overflow-hidden border-none bg-white rounded-3xl shadow-2xl">
+        <DialogContent
+          hideCloseButton
+          onInteractOutside={(e) => {
+            if (selectedImageIndex !== null) e.preventDefault();
+          }}
+          onEscapeKeyDown={(e) => {
+            if (selectedImageIndex !== null) e.preventDefault();
+          }}
+          className="max-w-4xl p-0 overflow-hidden border-none bg-white rounded-3xl shadow-2xl"
+        >
           <ScrollArea className="max-h-[85vh]">
             {selectedEvent && (
               <div className="relative">
@@ -342,6 +370,7 @@ const Events = () => {
                       setSelectedEvent(null);
                       setSelectedImageIndex(null);
                     }}
+                    aria-label="Close event details"
                     className="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/40 transition-all z-50"
                   >
                     <X className="w-5 h-5" />
@@ -380,15 +409,19 @@ const Events = () => {
                       <DialogDescription className="text-lg text-neutral-600 leading-relaxed font-medium">
                         {(selectedEvent as any).descriptionLong ||
                           selectedEvent.description}
-                        <br />
                         {selectedEvent.link && (
                           <>
+                            <br />
                             For more info, visit{" "}
                             <a
-                              href="https://code-nyx.tech"
+                              href={selectedEvent.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
                               className="text-blue-500 hover:underline"
                             >
-                              CodeNyx
+                              {selectedEvent.title === "CodeNyx Hackathon"
+                                ? "CodeNyx"
+                                : selectedEvent.title}
                             </a>
                           </>
                         )}
@@ -409,7 +442,13 @@ const Events = () => {
                             </span>
                           </div>
 
-                          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                          <div
+                            className={`grid gap-4 ${
+                              (selectedEvent as any).gallery.length === 4
+                                ? "grid-cols-1 sm:grid-cols-2"
+                                : "grid-cols-2 md:grid-cols-3"
+                            }`}
+                          >
                             {(selectedEvent as any).gallery.map(
                               (img: string, idx: number) => {
                                 const galleryLength = (
@@ -426,6 +465,8 @@ const Events = () => {
                                     idx === 0
                                       ? "col-span-2 md:col-span-2 h-64 md:h-80"
                                       : "col-span-2 md:col-span-1 h-64 md:h-80";
+                                } else if (galleryLength === 4) {
+                                  spanClasses = "col-span-1 aspect-[4/3]";
                                 } else {
                                   if (idx === 0) {
                                     spanClasses =
@@ -495,7 +536,8 @@ const Events = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedImageIndex(null)}
-            className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 md:p-8"
+            onPointerDown={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[100] pointer-events-auto bg-black/90 backdrop-blur-md flex items-center justify-center p-4 md:p-8"
           >
             <div className="absolute top-6 left-6 text-white flex items-center gap-3 z-50">
               <span className="text-sm font-medium opacity-75">
